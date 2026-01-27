@@ -1,10 +1,6 @@
+import { addBookUseCase, listBooksUseCase } from './container'
 import { addBookSchema, listBooksSchema } from './schemas'
 import type { FastifyTypedInstance } from './types'
-import { AddBookUseCase } from './useCases/addBook'
-import { ListBooksUseCase } from './useCases/listBooks'
-
-const addBookUseCase = new AddBookUseCase()
-const listBooksUseCase = new ListBooksUseCase()
 
 export async function routes(app: FastifyTypedInstance) {
   app.post(

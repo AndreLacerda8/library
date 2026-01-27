@@ -1,11 +1,19 @@
 import z from 'zod'
 
+const genreEnum = z.enum([
+  'science fiction',
+  'fantasy',
+  'mystery',
+  'biography',
+  'romance',
+])
+
 export const addBookSchema = {
   body: z.object({
-    title: z.string(),
-    author: z.string(),
-    description: z.string(),
-    genre: z.string(),
+    title: z.string().nonempty(),
+    author: z.string().nonempty(),
+    description: z.string().nonempty(),
+    genre: genreEnum.nonoptional(),
     pages: z.number().int().positive(),
   }),
 }
@@ -14,6 +22,6 @@ export const listBooksSchema = {
   querystring: z.object({
     title: z.string().optional(),
     author: z.string().optional(),
-    genre: z.string().optional(),
+    genre: genreEnum.optional(),
   }),
 }

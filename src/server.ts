@@ -1,7 +1,6 @@
 import { fastifyCors } from '@fastify/cors'
 import { fastifySwagger } from '@fastify/swagger'
 import ScalarApiReference from '@scalar/fastify-api-reference'
-import { drizzle } from 'drizzle-orm/node-postgres'
 import { fastify } from 'fastify'
 import {
   jsonSchemaTransform,
@@ -10,8 +9,6 @@ import {
   type ZodTypeProvider,
 } from 'fastify-type-provider-zod'
 import { routes } from './routes'
-
-export const db = drizzle(process.env.DATABASE_URL as string)
 
 const app = fastify().withTypeProvider<ZodTypeProvider>()
 

@@ -1,6 +1,5 @@
-import { booksTable } from '@/db/schema'
 import type { Book } from '@/entities/book'
-import { db } from '@/server'
+import type { BooksRepository } from '@/repositories/booksRepository'
 
 interface AddBookDto {
   title: string
@@ -11,18 +10,10 @@ interface AddBookDto {
 }
 
 export class AddBookUseCase {
-  async execute(data: AddBookDto): Promise<Book> {
-    const newBook = await db
-      .insert(booksTable)
-      .values({
-        title: data.title,
-        author: data.author,
-        description: data.description,
-        genre: data.genre,
-        pages: data.pages,
-      })
-      .returning()
+  constructor(private booksRepository: BooksRepository) {}
 
-    return newBook[0]
+  async execute(data: AddBookDto): Promise<Book> {
+    const newBook = await this.booksRepository.addBook(data)
+    return newBook
   }
 }

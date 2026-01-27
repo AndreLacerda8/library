@@ -1,6 +1,5 @@
-import { booksTable } from '@/db/schema'
 import type { Book } from '@/entities/book'
-import { db } from '@/server'
+import type { BooksRepository } from '@/repositories/booksRepository'
 
 interface ListBooksDto {
   title?: string
@@ -9,9 +8,10 @@ interface ListBooksDto {
 }
 
 export class ListBooksUseCase {
+  constructor(private booksRepository: BooksRepository) {}
+
   async execute(data: ListBooksDto): Promise<Book[]> {
-    console.log(data)
-    const books = await db.select().from(booksTable)
+    const books = await this.booksRepository.listBooks(data)
     return books
   }
 }

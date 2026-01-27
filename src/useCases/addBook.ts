@@ -6,7 +6,6 @@ interface AddBookDto {
   title: string
   author: string
   description: string
-  publishedYear: number
   genre: string
   pages: number
 }
@@ -19,7 +18,6 @@ export class AddBookUseCase {
         title: data.title,
         author: data.author,
         description: data.description,
-        publishedYear: data.publishedYear,
         genre: data.genre,
         pages: data.pages,
       })

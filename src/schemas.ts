@@ -5,7 +5,6 @@ export const addBookSchema = {
     title: z.string(),
     author: z.string(),
     description: z.string(),
-    publishedYear: z.number().int().positive(),
     genre: z.string(),
     pages: z.number().int().positive(),
   }),

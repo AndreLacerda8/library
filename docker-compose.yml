@@ -9,7 +9,7 @@ services:
       watch:
         - path: .
           target: /app
-          action: sync
+          action: sync+restart
 
   library-db:
     image: postgres:15-alpine

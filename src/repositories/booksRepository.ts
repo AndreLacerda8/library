@@ -1,4 +1,4 @@
-import { ilike } from 'drizzle-orm'
+import { and, ilike } from 'drizzle-orm'
 import { db } from '@/db'
 import { booksTable } from '@/db/schema'
 import type { Book } from '@/entities/book'
@@ -26,17 +26,22 @@ export class BooksRepository {
   }
 
   async listBooks(filters: InputListBooks): Promise<Book[]> {
-    const query = db.select().from(booksTable)
-
-    if (filters.title) {
-      query.where(ilike(booksTable.title, `%${filters.title}%`))
-    }
-    if (filters.author) {
-      query.where(ilike(booksTable.author, `%${filters.author}%`))
-    }
-    if (filters.genre) {
-      query.where(ilike(booksTable.genre, `%${filters.genre}%`))
-    }
+    const query = db
+      .select()
+      .from(booksTable)
+      .where(
+        and(
+          filters.title
+            ? ilike(booksTable.title, `%${filters.title}%`)
+            : undefined,
+          filters.author
+            ? ilike(booksTable.author, `%${filters.author}%`)
+            : undefined,
+          filters.genre
+            ? ilike(booksTable.genre, `%${filters.genre}%`)
+            : undefined,
+        ),
+      )
 
     const books = await query
     return books

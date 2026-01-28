@@ -1,4 +1,5 @@
 import {
+  boolean,
   integer,
   pgEnum,
   pgTable,
@@ -7,7 +8,7 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core'
 
-const genreEnum = pgEnum('genre', [
+export const genreEnum = pgEnum('genre_enum', [
   'science fiction',
   'fantasy',
   'mystery',
@@ -22,8 +23,35 @@ export const booksTable = pgTable('books', {
   description: varchar().notNull(),
   pages: integer().notNull(),
   genre: genreEnum().notNull(),
-  created_at: timestamp().defaultNow(),
-  updated_at: timestamp()
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at')
+    .defaultNow()
+    .$onUpdateFn(() => new Date()),
+})
+
+export const readersTable = pgTable('readers', {
+  id: uuid().primaryKey().defaultRandom(),
+  name: varchar().notNull(),
+  phoneNumber: varchar('phone_number').notNull(),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at')
+    .defaultNow()
+    .$onUpdateFn(() => new Date()),
+})
+
+export const borrowsTable = pgTable('borrows', {
+  id: uuid().primaryKey().defaultRandom(),
+  bookId: uuid('book_id')
+    .references(() => booksTable.id)
+    .notNull(),
+  readerId: uuid('reader_id')
+    .references(() => readersTable.id)
+    .notNull(),
+  borrowDate: timestamp('borrow_date').notNull(),
+  returnDate: timestamp('return_date').notNull(),
+  returned: boolean().default(false).notNull(),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at')
     .defaultNow()
     .$onUpdateFn(() => new Date()),
 })

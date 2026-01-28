@@ -1,10 +1,10 @@
-import type { Book } from '@/entities/book'
+import type { Book, GenreEnum } from '@/entities/book'
 import type { BooksRepository } from '@/repositories/booksRepository'
 
 interface ListBooksDto {
   title?: string
   author?: string
-  genre?: string
+  genre?: GenreEnum
 }
 
 export class ListBooksUseCase {

@@ -36,7 +36,7 @@ app.register(ScalarApiReference, {
   routePrefix: '/docs',
 })
 
-app.register(routes)
+Object.values(routes).map((route) => app.register(route))
 
 app.listen({ port: Number(process.env.PORT), host: '0.0.0.0' }).then(() => {
   console.log(`HTTP server running on port ${process.env.PORT}`)

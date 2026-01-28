@@ -1,8 +1,23 @@
 import { BooksRepository } from './repositories/booksRepository'
-import { AddBookUseCase } from './useCases/addBook'
-import { ListBooksUseCase } from './useCases/listBooks'
+import { BorrowsRepository } from './repositories/borrowsRepository'
+import { ReadersRepository } from './repositories/readersRepository'
+import { AddBookUseCase } from './useCases/books/addBook'
+import { ListBooksUseCase } from './useCases/books/listBooks'
+import { CreateBorrowUseCase } from './useCases/borrows/createBorrow'
+import { ListBorrowsUseCase } from './useCases/borrows/listBorrows'
+import { ReturnBorrowUseCase } from './useCases/borrows/returnBorrow'
+import { AddReaderUseCase } from './useCases/readers/addReader'
+import { ListReadersUseCase } from './useCases/readers/listReaders'
 
 const booksRepository = new BooksRepository()
-
 export const addBookUseCase = new AddBookUseCase(booksRepository)
 export const listBooksUseCase = new ListBooksUseCase(booksRepository)
+
+const readersRepository = new ReadersRepository()
+export const addReaderUseCase = new AddReaderUseCase(readersRepository)
+export const listReadersUseCase = new ListReadersUseCase(readersRepository)
+
+const borrowsRepository = new BorrowsRepository()
+export const createBorrowUseCase = new CreateBorrowUseCase(borrowsRepository)
+export const returnBorrowUseCase = new ReturnBorrowUseCase(borrowsRepository)
+export const listBorrowsUseCase = new ListBorrowsUseCase(borrowsRepository)

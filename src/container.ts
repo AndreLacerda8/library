@@ -4,8 +4,10 @@ import { ReadersRepository } from './repositories/readersRepository'
 import { AddBookUseCase } from './useCases/books/addBook'
 import { ListBooksUseCase } from './useCases/books/listBooks'
 import { CreateBorrowUseCase } from './useCases/borrows/createBorrow'
+import { GetTodayReturnsBorrw } from './useCases/borrows/getTodayReturnsBorrow'
 import { ListBorrowsUseCase } from './useCases/borrows/listBorrows'
 import { ReturnBorrowUseCase } from './useCases/borrows/returnBorrow'
+import { SendBorrowNotificationUseCase } from './useCases/borrows/sendBorrowNotification'
 import { AddReaderUseCase } from './useCases/readers/addReader'
 import { ListReadersUseCase } from './useCases/readers/listReaders'
 
@@ -21,3 +23,5 @@ const borrowsRepository = new BorrowsRepository()
 export const createBorrowUseCase = new CreateBorrowUseCase(borrowsRepository)
 export const returnBorrowUseCase = new ReturnBorrowUseCase(borrowsRepository)
 export const listBorrowsUseCase = new ListBorrowsUseCase(borrowsRepository)
+export const getTodayReturnsBorrw = new GetTodayReturnsBorrw(borrowsRepository)
+export const sendBorrowNotificationUseCase = new SendBorrowNotificationUseCase()

@@ -1,7 +1,9 @@
 import { and, desc, eq } from 'drizzle-orm'
 import { db } from '@/db'
-import { borrowsTable } from '@/db/schema'
+import { booksTable, borrowsTable, readersTable } from '@/db/schema'
+import type { Book } from '@/entities/book'
 import type { Borrow } from '@/entities/borrow'
+import type { Reader } from '@/entities/reader'
 
 export class BorrowsRepository {
   async createBorrow(
@@ -66,5 +68,23 @@ export class BorrowsRepository {
 
     const borrows = await query
     return borrows
+  }
+
+  async getBorrowsByReturnDate(
+    returnDate: Date,
+  ): Promise<{ borrows: Borrow; readers: Reader; books: Book }[]> {
+    const borrows = await db
+      .select()
+      .from(borrowsTable)
+      .where(
+        and(
+          eq(borrowsTable.returnDate, returnDate),
+          eq(borrowsTable.returned, false),
+        ),
+      )
+      .leftJoin(readersTable, eq(borrowsTable.readerId, readersTable.id))
+      .leftJoin(booksTable, eq(borrowsTable.bookId, booksTable.id))
+
+    return borrows as { borrows: Borrow; readers: Reader; books: Book }[]
   }
 }

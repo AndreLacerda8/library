@@ -5,6 +5,7 @@ services:
       - "3333:3333"
     depends_on:
       - library-db
+      - library-rabbitmq
     develop:
       watch:
         - path: .
@@ -21,6 +22,12 @@ services:
       - "5432:5432"
     volumes:
       - library-data:/var/lib/postgresql/data
+
+  library-rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
 
 volumes:
   library-data:

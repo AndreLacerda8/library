@@ -1,6 +1,7 @@
 import { BooksRepository } from './repositories/booksRepository'
 import { BorrowsRepository } from './repositories/borrowsRepository'
 import { ReadersRepository } from './repositories/readersRepository'
+import { QueueService } from './services/queue'
 import { AddBookUseCase } from './useCases/books/addBook'
 import { ListBooksUseCase } from './useCases/books/listBooks'
 import { CreateBorrowUseCase } from './useCases/borrows/createBorrow'
@@ -20,8 +21,12 @@ export const addReaderUseCase = new AddReaderUseCase(readersRepository)
 export const listReadersUseCase = new ListReadersUseCase(readersRepository)
 
 const borrowsRepository = new BorrowsRepository()
+export const queueService = new QueueService()
 export const createBorrowUseCase = new CreateBorrowUseCase(borrowsRepository)
 export const returnBorrowUseCase = new ReturnBorrowUseCase(borrowsRepository)
 export const listBorrowsUseCase = new ListBorrowsUseCase(borrowsRepository)
-export const getTodayReturnsBorrw = new GetTodayReturnsBorrw(borrowsRepository)
+export const getTodayReturnsBorrw = new GetTodayReturnsBorrw(
+  borrowsRepository,
+  queueService,
+)
 export const sendBorrowNotificationUseCase = new SendBorrowNotificationUseCase()

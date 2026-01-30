@@ -1,7 +1,6 @@
 import { fastifyCors } from '@fastify/cors'
 import { fastifySwagger } from '@fastify/swagger'
 import ScalarApiReference from '@scalar/fastify-api-reference'
-import { connect } from 'amqplib'
 import { fastify } from 'fastify'
 import fastifyCron from 'fastify-cron'
 import {
@@ -12,6 +11,7 @@ import {
 } from 'fastify-type-provider-zod'
 import {
   getTodayReturnsBorrw,
+  queueService,
   sendBorrowNotificationUseCase,
 } from './container'
 import { routes } from './routes'
@@ -55,17 +55,11 @@ app.register(fastifyCron, {
   ],
 })
 
-// TODO: melhorar rabbitmq
 async function startQueues() {
-  const connection = await connect('amqp://library-rabbitmq')
-  const channel = await connection.createChannel()
-  await channel.assertQueue('notifications')
-
-  channel.consume('notifications', (msg) => {
-    if (msg !== null) {
-      const content = msg.content.toString()
-      sendBorrowNotificationUseCase.execute(JSON.parse(content))
-    }
+  await queueService.start()
+  queueService.consume({
+    queue: 'notifications',
+    callback: sendBorrowNotificationUseCase.execute,
   })
 }
 

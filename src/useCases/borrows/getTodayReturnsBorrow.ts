@@ -1,18 +1,19 @@
-import { connect } from 'amqplib'
 import type { Reader } from '@/entities/reader'
 import type { BorrowsRepository } from '@/repositories/borrowsRepository'
+import type { QueueService } from '@/services/queue'
 
 export class GetTodayReturnsBorrw {
-  constructor(private borrowsRepository: BorrowsRepository) {}
+  constructor(
+    private borrowsRepository: BorrowsRepository,
+    private queueService: QueueService,
+  ) {}
 
   async execute() {
-    // const today = new Date().toISOString().split('T')[0]
+    const today = new Date().toISOString().split('T')[0]
 
     const borrowsDueToday = await this.borrowsRepository.getBorrowsByReturnDate(
-      new Date('2026-02-10'),
+      new Date(today),
     )
-
-    console.log('borrowsDueToday ', borrowsDueToday)
 
     const readers: (Reader & { books: string[] })[] = []
     for (const borrow of borrowsDueToday) {
@@ -29,15 +30,12 @@ export class GetTodayReturnsBorrw {
       }
     }
 
-    console.log('readers ', readers)
-    const connection = await connect('amqp://library-rabbitmq')
-    const channel = await connection.createChannel()
-    await channel.assertQueue('notifications')
+    await this.queueService.start()
     for (const reader of readers) {
-      channel.sendToQueue(
-        'notifications',
-        Buffer.from(JSON.stringify(JSON.stringify(reader))),
-      )
+      this.queueService.sendMessage({
+        queue: 'notifications',
+        message: JSON.stringify(reader),
+      })
     }
   }
 }

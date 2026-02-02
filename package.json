@@ -26,12 +26,16 @@
   "dependencies": {
     "@fastify/cors": "^11.2.0",
     "@fastify/swagger": "^9.6.1",
+    "@langchain/core": "^1.1.18",
+    "@langchain/google-genai": "^2.1.14",
+    "@langchain/openai": "^1.2.4",
     "@scalar/fastify-api-reference": "^1.43.15",
     "amqplib": "^0.10.9",
     "drizzle-orm": "^0.45.1",
     "fastify": "^5.7.2",
     "fastify-cron": "^1.4.0",
     "fastify-type-provider-zod": "^6.1.0",
+    "langchain": "^1.2.16",
     "pg": "^8.17.2",
     "zod": "^4.3.6"
   }

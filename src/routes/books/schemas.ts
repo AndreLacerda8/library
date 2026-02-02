@@ -25,3 +25,10 @@ export const listBooksSchema = {
     genre: genreEnum.optional(),
   }),
 }
+
+export const generateBookDescriptionSchema = {
+  body: z.object({
+    title: z.string(),
+    author: z.string(),
+  }),
+}

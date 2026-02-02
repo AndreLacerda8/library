@@ -1,6 +1,14 @@
-import { addBookUseCase, listBooksUseCase } from '../../container'
+import {
+  addBookUseCase,
+  generateBookDescriptionUseCase,
+  listBooksUseCase,
+} from '../../container'
 import type { FastifyTypedInstance } from '../../types'
-import { addBookSchema, listBooksSchema } from './schemas'
+import {
+  addBookSchema,
+  generateBookDescriptionSchema,
+  listBooksSchema,
+} from './schemas'
 
 export async function booksRoutes(app: FastifyTypedInstance) {
   app.post(
@@ -30,6 +38,31 @@ export async function booksRoutes(app: FastifyTypedInstance) {
     async (request, reply) => {
       const books = await listBooksUseCase.execute(request.query)
       reply.status(200).send(books)
+    },
+  )
+
+  app.post(
+    '/books/description',
+    {
+      schema: {
+        ...generateBookDescriptionSchema,
+        tags: ['Books'],
+        description: 'Generate book description',
+      },
+    },
+    async (request, reply) => {
+      try {
+        const addedBook = await generateBookDescriptionUseCase.execute(
+          request.body,
+        )
+        reply.status(200).send(addedBook)
+      } catch (error) {
+        if (error === 'Book not found.') {
+          return reply.status(404).send({
+            error,
+          })
+        }
+      }
     },
   )
 }

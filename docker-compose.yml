@@ -4,8 +4,10 @@ services:
     ports:
       - "3333:3333"
     depends_on:
-      - library-db
-      - library-rabbitmq
+      library-db:
+        condition: service_started
+      library-rabbitmq:
+        condition: service_healthy
     develop:
       watch:
         - path: .
@@ -31,6 +33,11 @@ services:
     environment:
       - RABBITMQ_DEFAULT_USER=admin
       - RABBITMQ_DEFAULT_PASS=admin
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
 volumes:
   library-data:

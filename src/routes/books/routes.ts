@@ -1,12 +1,14 @@
 import {
   addBookUseCase,
   generateBookDescriptionUseCase,
+  getRecommendationsUseCase,
   listBooksUseCase,
 } from '../../container'
 import type { FastifyTypedInstance } from '../../types'
 import {
   addBookSchema,
   generateBookDescriptionSchema,
+  getRecommendationsSchema,
   listBooksSchema,
 } from './schemas'
 
@@ -47,7 +49,7 @@ export async function booksRoutes(app: FastifyTypedInstance) {
       schema: {
         ...generateBookDescriptionSchema,
         tags: ['Books'],
-        description: 'Generate book description',
+        description: 'Generate book description by AI',
       },
     },
     async (request, reply) => {
@@ -63,6 +65,23 @@ export async function booksRoutes(app: FastifyTypedInstance) {
           })
         }
       }
+    },
+  )
+
+  app.post(
+    '/books/recommendatios',
+    {
+      schema: {
+        ...getRecommendationsSchema,
+        tags: ['Books'],
+        description: 'Get recommendations of books',
+      },
+    },
+    async (request, reply) => {
+      const recommendation = await getRecommendationsUseCase.execute(
+        request.body,
+      )
+      reply.status(200).send(recommendation)
     },
   )
 }

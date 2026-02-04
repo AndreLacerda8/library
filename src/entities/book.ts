@@ -12,4 +12,5 @@ export interface Book {
   description: string
   genre: GenreEnum
   pages: number
+  imageUrl: string
 }

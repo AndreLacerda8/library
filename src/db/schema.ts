@@ -25,6 +25,7 @@ export const booksTable = pgTable('books', {
   embeddings: vector({ dimensions: 768 }).notNull(),
   pages: integer().notNull(),
   genre: genreEnum().notNull(),
+  imageUrl: varchar('image_url').notNull(),
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at')
     .defaultNow()

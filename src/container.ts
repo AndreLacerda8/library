@@ -5,6 +5,7 @@ import { AiService } from './services/ai'
 import { QueueService } from './services/queue'
 import { AddBookUseCase } from './useCases/books/addBook'
 import { GenerateBookDescriptionUseCase } from './useCases/books/generateBookDescription'
+import { GetRecommendationsUseCase } from './useCases/books/getRecommendations'
 import { ListBooksUseCase } from './useCases/books/listBooks'
 import { CreateBorrowUseCase } from './useCases/borrows/createBorrow'
 import { GetTodayReturnsBorrw } from './useCases/borrows/getTodayReturnsBorrow'
@@ -16,10 +17,14 @@ import { ListReadersUseCase } from './useCases/readers/listReaders'
 
 const booksRepository = new BooksRepository()
 const aiService = new AiService()
-export const addBookUseCase = new AddBookUseCase(booksRepository)
+export const addBookUseCase = new AddBookUseCase(booksRepository, aiService)
 export const listBooksUseCase = new ListBooksUseCase(booksRepository)
 export const generateBookDescriptionUseCase =
   new GenerateBookDescriptionUseCase(aiService)
+export const getRecommendationsUseCase = new GetRecommendationsUseCase(
+  booksRepository,
+  aiService,
+)
 
 const readersRepository = new ReadersRepository()
 export const addReaderUseCase = new AddReaderUseCase(readersRepository)

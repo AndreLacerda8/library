@@ -8,6 +8,7 @@ interface AddBookDto {
   description: string
   genre: GenreEnum
   pages: number
+  imageUrl: string
 }
 
 export class AddBookUseCase {
@@ -35,6 +36,7 @@ export class AddBookUseCase {
       genre: data.genre,
       pages: data.pages,
       title: data.title,
+      imageUrl: data.imageUrl,
       embeddings,
     })
     return newBook

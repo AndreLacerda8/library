@@ -12,6 +12,7 @@ export const addBookSchema = {
   body: z.object({
     title: z.string().nonempty(),
     author: z.string().nonempty(),
+    imageUrl: z.string().nonempty(),
     description: z.string().nonempty(),
     genre: genreEnum.nonoptional(),
     pages: z.number().int().positive(),
@@ -30,5 +31,11 @@ export const generateBookDescriptionSchema = {
   body: z.object({
     title: z.string(),
     author: z.string(),
+  }),
+}
+
+export const getRecommendationsSchema = {
+  body: z.object({
+    message: z.string(),
   }),
 }

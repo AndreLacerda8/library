@@ -1,13 +1,22 @@
-import { and, ilike, sql } from 'drizzle-orm'
+import { and, eq, ilike, sql } from 'drizzle-orm'
 import { db } from '@/db'
 import { booksTable } from '@/db/schema'
-import type { Book } from '@/entities/book'
+import type { Book, GenreEnum } from '@/entities/book'
 
 interface InputListBooks {
   title?: string
   author?: string
-  genre?: string
-  // TODO: adicionar paginação
+  genre?: GenreEnum
+
+  page?: number
+  perPage?: number
+}
+
+export interface ResponseListBooks {
+  data: Book[]
+  page: number
+  perPage: number
+  totalPages: number
 }
 
 export class BooksRepository {
@@ -30,7 +39,10 @@ export class BooksRepository {
     return newBook[0]
   }
 
-  async listBooks(filters: InputListBooks): Promise<Book[]> {
+  async listBooks(filters: InputListBooks): Promise<ResponseListBooks> {
+    const page = filters.page || 1
+    const perPage = filters.perPage || 10
+
     const query = db
       .select({
         id: booksTable.id,
@@ -50,14 +62,32 @@ export class BooksRepository {
           filters.author
             ? ilike(booksTable.author, `%${filters.author}%`)
             : undefined,
-          filters.genre
-            ? ilike(booksTable.genre, `%${filters.genre}%`)
-            : undefined,
+          filters.genre ? eq(booksTable.genre, filters.genre) : undefined,
         ),
       )
+      .offset((page - 1) * perPage)
+      .limit(perPage)
+
+    const totalBooks = await db.$count(
+      booksTable,
+      and(
+        filters.title
+          ? ilike(booksTable.title, `%${filters.title}%`)
+          : undefined,
+        filters.author
+          ? ilike(booksTable.author, `%${filters.author}%`)
+          : undefined,
+        filters.genre ? eq(booksTable.genre, filters.genre) : undefined,
+      ),
+    )
 
     const books = await query
-    return books
+    return {
+      data: books,
+      page,
+      perPage,
+      totalPages: Math.ceil(totalBooks / perPage),
+    }
   }
 
   async getBooksByEmbeddings(embeddings: string) {

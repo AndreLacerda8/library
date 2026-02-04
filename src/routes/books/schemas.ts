@@ -15,7 +15,7 @@ export const addBookSchema = {
     imageUrl: z.string().nonempty(),
     description: z.string().nonempty(),
     genre: genreEnum.nonoptional(),
-    pages: z.number().int().positive(),
+    pages: z.int().positive(),
   }),
 }
 
@@ -24,6 +24,16 @@ export const listBooksSchema = {
     title: z.string().optional(),
     author: z.string().optional(),
     genre: genreEnum.optional(),
+    page: z
+      .transform((value) =>
+        Number.isInteger(Number(value)) ? Number(value) : undefined,
+      )
+      .optional(),
+    perPage: z
+      .transform((value) =>
+        Number.isInteger(Number(value)) ? Number(value) : undefined,
+      )
+      .optional(),
   }),
 }
 

@@ -37,6 +37,12 @@ export const listBooksSchema = {
   }),
 }
 
+export const getBookSchema = {
+  params: z.object({
+    id: z.uuid(),
+  }),
+}
+
 export const generateBookDescriptionSchema = {
   body: z.object({
     title: z.string(),

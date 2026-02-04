@@ -13,7 +13,7 @@ interface InputListBooks {
 }
 
 export interface ResponseListBooks {
-  data: Book[]
+  data: Omit<Book, 'description' | 'pages'>[]
   page: number
   perPage: number
   totalPages: number
@@ -43,14 +43,12 @@ export class BooksRepository {
     const page = filters.page || 1
     const perPage = filters.perPage || 10
 
-    const query = db
+    const books = await db
       .select({
         id: booksTable.id,
         title: booksTable.title,
         author: booksTable.author,
-        description: booksTable.description,
         genre: booksTable.genre,
-        pages: booksTable.pages,
         imageUrl: booksTable.imageUrl,
       })
       .from(booksTable)
@@ -81,13 +79,30 @@ export class BooksRepository {
       ),
     )
 
-    const books = await query
     return {
       data: books,
       page,
       perPage,
       totalPages: Math.ceil(totalBooks / perPage),
     }
+  }
+
+  async getBookById(id: string): Promise<Book> {
+    const books = await db
+      .select({
+        id: booksTable.id,
+        title: booksTable.title,
+        author: booksTable.author,
+        genre: booksTable.genre,
+        imageUrl: booksTable.imageUrl,
+        description: booksTable.description,
+        pages: booksTable.pages,
+      })
+      .from(booksTable)
+      .where(eq(booksTable.id, id))
+      .limit(1)
+
+    return books[0]
   }
 
   async getBooksByEmbeddings(embeddings: string) {

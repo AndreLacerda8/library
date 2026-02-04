@@ -10,7 +10,9 @@ interface InputListBooks {
 }
 
 export class BooksRepository {
-  async addBook(bookData: Omit<Book, 'id'>): Promise<Book> {
+  async addBook(
+    bookData: Omit<Book & { embeddings: number[] }, 'id'>,
+  ): Promise<Book> {
     const newBook = await db
       .insert(booksTable)
       .values({
@@ -19,6 +21,7 @@ export class BooksRepository {
         description: bookData.description,
         genre: bookData.genre,
         pages: bookData.pages,
+        embeddings: bookData.embeddings,
       })
       .returning()
 
@@ -27,7 +30,14 @@ export class BooksRepository {
 
   async listBooks(filters: InputListBooks): Promise<Book[]> {
     const query = db
-      .select()
+      .select({
+        id: booksTable.id,
+        title: booksTable.title,
+        author: booksTable.author,
+        description: booksTable.description,
+        genre: booksTable.genre,
+        pages: booksTable.pages,
+      })
       .from(booksTable)
       .where(
         and(

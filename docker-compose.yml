@@ -15,7 +15,7 @@ services:
           action: sync+restart
 
   library-db:
-    image: postgres:15-alpine
+    image: pgvector/pgvector:pg17
     environment:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
@@ -24,6 +24,7 @@ services:
       - "5432:5432"
     volumes:
       - library-data:/var/lib/postgresql/data
+      - ./docker/setup.sql:/docker-entrypoint-initdb.d/setup.sql
 
   library-rabbitmq:
     image: rabbitmq:3-management

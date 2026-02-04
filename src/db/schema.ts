@@ -6,6 +6,7 @@ import {
   timestamp,
   uuid,
   varchar,
+  vector,
 } from 'drizzle-orm/pg-core'
 
 export const genreEnum = pgEnum('genre_enum', [
@@ -21,6 +22,7 @@ export const booksTable = pgTable('books', {
   title: varchar().notNull(),
   author: varchar().notNull(),
   description: varchar().notNull(),
+  embeddings: vector({ dimensions: 768 }).notNull(),
   pages: integer().notNull(),
   genre: genreEnum().notNull(),
   createdAt: timestamp('created_at').defaultNow(),

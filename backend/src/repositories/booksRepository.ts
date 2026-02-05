@@ -1,4 +1,4 @@
-import { and, eq, ilike, sql } from 'drizzle-orm'
+import { and, asc, eq, ilike, sql } from 'drizzle-orm'
 import { db } from '@/db'
 import { booksTable } from '@/db/schema'
 import type { Book, GenreEnum } from '@/entities/book'
@@ -63,6 +63,7 @@ export class BooksRepository {
           filters.genre ? eq(booksTable.genre, filters.genre) : undefined,
         ),
       )
+      .orderBy(asc(booksTable.title))
       .offset((page - 1) * perPage)
       .limit(perPage)
 

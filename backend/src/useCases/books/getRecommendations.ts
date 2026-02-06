@@ -13,7 +13,7 @@ export class GetRecommendationsUseCase {
     const messageEmbeddings = await this.aiService.generateEmbeddings(
       input.message,
     )
-    const embeddingsAsString = `[${messageEmbeddings.join(',')}]`
+    const embeddingsAsString = `[${messageEmbeddings?.join(',')}]`
 
     const books =
       await this.booksRepository.getBooksByEmbeddings(embeddingsAsString)
@@ -24,25 +24,40 @@ export class GetRecommendationsUseCase {
     console.log('formatedListBooks ', formatedListBooks)
 
     const prompt = `
-      Recommend books from the list below based on the user's preference.
+      You are a book recommendation assistant.
 
-      User preference:
+      A user is looking for book suggestions with the following preference:
       "${input.message}"
+
+      Below is a list of books available in the library. You must ONLY use these books.
 
       Available books:
       ${formatedListBooks}
 
-      Rules:
-      - Only recommend books from the list
-      - Explain briefly why
-      - Same language as user
-      - If none of the books make much sense for what the user wants, reply: There isn't a book that quite fits this profile, but try these below then give a recommendation.
+      Instructions:
+      - Recommend the books that best match the user's preference.
+      - Use ONLY the books provided above.
+      - Explain briefly why each book was chosen.
+      - Write the response in the same language as the user's message.
+      - If none of the books are a strong match, still recommend the closest ones and explain that they are approximate matches.
+
+      Output format:
+      Return ONLY a valid JSON object in the following structure. Do NOT include any extra text, markdown, or explanation outside the JSON.
+
+      {
+        "message": "A short and simple explanation of the recommendation based on the user's request",
+        "recommendations": [
+          {
+            "title": "Book title",
+            "description": "Brief explanation of why this book fits the user's preference"
+          }
+        ]
+      }
     `
 
     const recommendations = await this.aiService.invoke(prompt)
+    const response = JSON.parse(recommendations.replaceAll("```json", "").replaceAll("```", ""))
 
-    return {
-      recommendations,
-    }
+    return response
   }
 }

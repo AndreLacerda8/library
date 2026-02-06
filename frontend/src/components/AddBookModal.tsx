@@ -175,7 +175,7 @@ export function AddBookModal({ onClose }: AddBookModalProps) {
                   Descrição
                 </label>
                 <Tooltip>
-                  <TooltipTrigger>
+                  <TooltipTrigger asChild>
                     <Button
                       type="button"
                       size="sm"

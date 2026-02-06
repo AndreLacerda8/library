@@ -1,5 +1,6 @@
 import type { GenreEnum } from '@/types/books'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
 
 interface InputUseAddNewBook {
   title: string
@@ -23,11 +24,17 @@ export function useAddNewBook(onSuccess: () => void) {
         }
       })
       const data = await result.json()
+      if (result.status !== 201) {
+        throw data
+      }
       return data as { description: string }
     },
     onSuccess: () => {
       onSuccess()
       queryClient.invalidateQueries({ queryKey: ['books'] })
+    },
+    onError() {
+      toast.error("Ocorreu um erro ao cadastrar livro")
     }
   })
 }

@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { Plus, Sparkles } from 'lucide-react'
 import { Header } from './components/Header'
 import { SearchBar } from './components/SearchBar'
 import { GenreFilter } from './components/GenreFilter'
@@ -10,9 +10,11 @@ import { useState } from 'react'
 import type { GenreEnum } from './types/books'
 import { useDebounce } from './hooks/useDebounce'
 import { AddBookModal } from './components/AddBookModal'
+import { BookRecommendationModal } from './components/BookRecommendationModal'
 
 function App() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isRecommendationModalOpen, setIsRecommendationModalOpen] = useState(false)
   const [page, setPage] = useState(1)
   const [perPage] = useState(10)
   const [selectedGenre, setSelectedGenre] = useState<GenreEnum | null>(null)
@@ -35,13 +37,23 @@ function App() {
           {/* TODO: adicionar botão para pedir recomendação para a IA */}
           <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
             <SearchBar value={searchTitle} onChange={(value) => {setSearchTitle(value)}} />
-            <Button
-              onClick={() => setIsModalOpen(true)}
-              className="library-gradient border-0 gap-2"
-            >
-              <Plus className="w-4 h-4" />
-              Novo Livro
-            </Button>
+            <div className="flex gap-2">
+              <Button
+                onClick={() => setIsRecommendationModalOpen(true)}
+                variant="outline"
+                className="gap-2"
+              >
+                <Sparkles className="w-4 h-4" />
+                Recomendações IA
+              </Button>
+              <Button
+                onClick={() => setIsModalOpen(true)}
+                className="library-gradient border-0 gap-2"
+              >
+                <Plus className="w-4 h-4" />
+                Novo Livro
+              </Button>
+            </div>
           </div>
 
           <GenreFilter selected={selectedGenre} onChange={(genre) => {setSelectedGenre(genre)}} />
@@ -83,6 +95,11 @@ function App() {
           onClose={() => setIsModalOpen(false)}
         />
       )}
+
+      <BookRecommendationModal
+        isOpen={isRecommendationModalOpen}
+        onClose={() => setIsRecommendationModalOpen(false)}
+      />
     </div>
   )
 }

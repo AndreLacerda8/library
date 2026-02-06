@@ -21,7 +21,6 @@ export class GetRecommendationsUseCase {
     const formatedListBooks = books
       .map((book) => `- Título: ${book.title}, Descrição: ${book.description}`)
       .join('\n')
-    console.log('formatedListBooks ', formatedListBooks)
 
     const prompt = `
       You are a book recommendation assistant.

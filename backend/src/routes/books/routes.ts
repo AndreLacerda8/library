@@ -59,7 +59,6 @@ export async function booksRoutes(app: FastifyTypedInstance) {
         const book = await getBookUseCase.execute(request.params.id)
         reply.status(200).send(book)
       } catch (error) {
-        console.log('ERROR ', error)
         if (error === 'Book not found.') {
           return reply.status(404).send({
             error,

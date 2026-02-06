@@ -32,7 +32,6 @@ export class AiService {
         outputDimensionality: 768,
       }
     });
-    console.log("response ", response)
 
     return response.embeddings?.[0].values
   }

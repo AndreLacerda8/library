@@ -6,7 +6,6 @@ export class GetBookUseCase {
 
   async execute(id: string): Promise<Book> {
     const book = await this.booksRepository.getBookById(id)
-    console.log('book ', book)
 
     if (!book) {
       throw 'Book not found.'
